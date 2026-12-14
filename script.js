@@ -58,7 +58,6 @@ function updateLanguageUI() {
   settingsBtn.textContent = t.settings;
   userInput.placeholder = t.placeholder;
 }
-
 // 4. Вибір технології та перехід у чат
 techCards.forEach((card) => {
   card.addEventListener('click', () => {
@@ -68,13 +67,17 @@ techCards.forEach((card) => {
     welcomeScreen.classList.add('hidden');
     chatScreen.classList.remove('hidden');
 
-    if (chats.length > 0) {
-      loadChat(chats[0].id);
+    // Шукаємо, чи є вже чат для обраної технології (Java, Unity або Lua)
+    const existingChat = chats.find((c) => c.tech === selectedTech);
+
+    if (existingChat) {
+      loadChat(existingChat.id);
     } else {
       createNewChat();
     }
   });
 });
+
 
 // 5. Створення нового чату
 function createNewChat() {
