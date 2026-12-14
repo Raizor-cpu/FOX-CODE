@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOX CODE — Ryan AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ЕКРАН 1: Стартовий вибір -->
+  <section id="welcome-screen" class="screen">
+    <div class="welcome-box">
+      <div class="logo">🦊 FOX CODE</div>
+      <h1 id="welcome-title">Обери мову та напрямок розробки</h1>
+
+      <!-- Перемикач мови інтерфейсу -->
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="uk">Українська</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+
+      <!-- Картки вибору технології -->
+      <div class="tech-cards">
+        <div class="tech-card" data-tech="Java">
+          <h3>Java</h3>
+          <p>Програми та бекенд</p>
+        </div>
+        <div class="tech-card" data-tech="Lua (Roblox Studio)">
+          <h3>Lua (Roblox Studio)</h3>
+          <p>Ігри та скрипти в Roblox</p>
+        </div>
+        <div class="tech-card" data-tech="Unity (C#)">
+          <h3>Unity (C#)</h3>
+          <p>2D та 3D ігри</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЕКРАН 2: Інтерфейс бота Раяна (спочатку прихований класом hidden) -->
+  <section id="chat-screen" class="screen hidden">
+    <!-- Ліва бічна панель -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo small">🦊 FOX CODE</div>
+        <button id="new-chat-btn">+ Новий чат</button>
+      </div>
+
+      <div class="chat-history" id="chat-history">
+        <!-- Сюди JS додаватиме історію чатів -->
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="current-tech-badge" id="current-tech">Lua (Roblox Studio)</div>
+        <button id="settings-btn">⚙️ Налаштування</button>
+      </div>
+    </aside>
+
+    <!-- Права частина: чат -->
+    <main class="chat-main">
+      <div class="messages" id="messages">
+        <!-- Повідомлення з'являтимуться тут -->
+      </div>
+
+      <div class="input-container">
+        <textarea id="user-input" rows="1" placeholder="Напиши Раяну..."></textarea>
+        <button id="send-btn">➤</button>
+      </div>
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
